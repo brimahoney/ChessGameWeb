@@ -1,0 +1,95 @@
+{
+  "folders": [
+    { "name": "backend",  "path": "backend"  },
+    { "name": "frontend", "path": "frontend" }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "[javascriptreact]": { "editor.tabSize": 2 },
+    "[javascript]":      { "editor.tabSize": 2 },
+    "[json]":            { "editor.tabSize": 2 }
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-spring-boot",
+      "vscjava.vscode-spring-initializr",
+      "vscjava.vscode-spring-boot-dashboard",
+      "vitejs.vite",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "java",
+        "name": "Spring Boot Backend",
+        "request": "launch",
+        "mainClass": "chessgame.ChessGameWebApplication",
+        "projectName": "chessgame-web",
+        "args": "",
+        "envFile": "${workspaceFolder:backend}/.env"
+      },
+      {
+        "type": "chrome",
+        "name": "Frontend (Chrome)",
+        "request": "launch",
+        "url": "http://localhost:5173",
+        "webRoot": "${workspaceFolder:frontend}/src"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Full Stack",
+        "configurations": ["Spring Boot Backend", "Frontend (Chrome)"],
+        "stopAll": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Backend: mvn spring-boot:run",
+        "type": "shell",
+        "command": "mvn spring-boot:run",
+        "options": { "cwd": "${workspaceFolder:backend}" },
+        "group": "build",
+        "presentation": { "panel": "dedicated", "reveal": "always" },
+        "problemMatcher": "$java"
+      },
+      {
+        "label": "Frontend: npm install",
+        "type": "shell",
+        "command": "npm install",
+        "options": { "cwd": "${workspaceFolder:frontend}" },
+        "group": "build",
+        "presentation": { "panel": "dedicated", "reveal": "always" }
+      },
+      {
+        "label": "Frontend: npm run dev",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:frontend}" },
+        "group": "build",
+        "presentation": { "panel": "dedicated", "reveal": "always" },
+        "dependsOn": "Frontend: npm install"
+      },
+      {
+        "label": "Start Full Stack",
+        "dependsOn": [
+          "Backend: mvn spring-boot:run",
+          "Frontend: npm run dev"
+        ],
+        "dependsOrder": "parallel",
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always" }
+      }
+    ]
+  }
+}
