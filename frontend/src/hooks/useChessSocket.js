@@ -15,7 +15,9 @@ export function useChessSocket() {
   const connectSocket = useCallback((gId) => {
     if (clientRef.current) clientRef.current.deactivate();
 
-    const wsUrl = `ws://${window.location.host}/ws`;
+    // const wsUrl = `ws://${window.location.host}/ws`;  // broke on https (e.g. Codespaces): browsers block ws:// from an https page
+    const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const wsUrl = `${wsProtocol}://${window.location.host}/ws`;
     const client = new Client({
       brokerURL: wsUrl,
       // webSocketFactory: () => new SockJS('/ws'),  // was SockJS

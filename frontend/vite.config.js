@@ -8,6 +8,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Let Vite serve pages through GitHub Codespaces' forwarded-port addresses
+    allowedHosts: ['.app.github.dev'],
     proxy: {
       // Forward API and WebSocket calls to the Spring Boot backend
       '/api':  { target: 'http://localhost:8080', changeOrigin: true },
